@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Nhôm (Al)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#0a2a18,#144d31,#1f7a52,#0a2a18);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:50px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #8effc3;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(150,255,200,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#b6ffda;
+    text-shadow:0 0 8px #d9ffee;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:500px;
+    height:500px;
+}
+.nucleus{
+    position:absolute;
+    width:130px;height:130px;
+    background:#a9ffe0;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 25px #d1ffef;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:16px;height:16px;
+    background:#adffe4;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px #d1fff0;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Orbit sizes */
+.orbit.k{width:150px;height:150px;top:175px;left:175px;animation-duration:4s;}
+.orbit.l{width:250px;height:250px;top:125px;left:125px;animation-duration:6s;}
+.orbit.m{width:350px;height:350px;top:75px;left:75px;animation-duration:9s;}
+
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Nhôm (Al)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> Al</p>
+<p><b>Tên tiếng Việt:</b> Nhôm</p>
+<p><b>Tên tiếng Anh:</b> Aluminum / Aluminium</p>
+<p><b>Phiên âm (US):</b> /əˈluːmɪnəm/</p>
+<p><b>Phiên âm (UK):</b> /ˌæljʊˈmɪniəm/</p>
+<p><b>Số hiệu nguyên tử:</b> 13</p>
+<p><b>Nguyên tử khối:</b> 26.98</p>
+<p><b>Độ âm điện:</b> 1.61</p>
+<p><b>Nhóm:</b> IIIA (13)</p>
+<p><b>Chu kì:</b> 3</p>
+<p><b>Cấu hình electron:</b> 1s² 2s² 2p⁶ 3s² 3p¹</p>
+<p><b>Số oxi hóa:</b> +3</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Aluminium','en-GB')">Anh - UK</button>
+<button onclick="speak('Aluminum','en-US')">Anh - US</button>
+<button onclick="speak('Nhôm','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Electron Model -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">Al<br>Z=13</div>
+
+<!-- K -->
+<div class="orbit k">
+<script>
+let K=document.currentScript.parentNode;
+for(let i=0;i<2;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*180}deg) translateX(75px)`;
+    K.appendChild(e);
+}
+</script>
+</div>
+
+<!-- L (8e) -->
+<div class="orbit l">
+<script>
+let L=document.currentScript.parentNode;
+for(let i=0;i<8;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*45}deg) translateX(125px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+<!-- M (3e) -->
+<div class="orbit m">
+<script>
+let M=document.currentScript.parentNode;
+for(let i=0;i<3;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*(360/3)}deg) translateX(175px)`;
+    M.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Kim loại nhẹ, màu trắng bạc.</li>
+<li>Dẫn điện và dẫn nhiệt tốt.</li>
+<li>Mềm, dễ dát mỏng và dễ uốn.</li>
+<li>Có lớp oxit Al₂O₃ bảo vệ bề mặt.</li>
+</ul>
+</div>
+
+<!-- Tính chất hóa học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>Tính khử mạnh ở nhiệt độ cao.</li>
+<li>Tác dụng với oxi:  
+4Al + 3O₂ → 2Al₂O₃</li>
+<li>Tác dụng với axit:  
+2Al + 6HCl → 2AlCl₃ + 3H₂</li>
+<li>Tác dụng với kiềm:  
+2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Làm vật liệu xây dựng, khung cửa, vỏ máy bay.</li>
+<li>Sản xuất dây dẫn điện.</li>
+<li>Sản xuất bao bì (lon, giấy bạc nhôm).</li>
+<li>Hợp kim nhôm dùng trong ô tô, tàu thủy.</li>
+</ul>
+</div>
+
+<!-- PTHH -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>2Al + 6HCl → 2AlCl₃ + 3H₂</li>
+<li>4Al + 3O₂ → 2Al₂O₃</li>
+<li>2Al + Fe₂O₃ → 2Fe + Al₂O₃ (phản ứng nhiệt nhôm)</li>
+</ul>
+</div>
+
+</body>
+</html>
